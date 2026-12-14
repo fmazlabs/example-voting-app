@@ -34,7 +34,10 @@ pipeline:
             uses: osvStep
     - name: Deploy
       id: deploy
-      runtime: cloud
+      runtime:
+        kubernetes:
+          connector: k8s_fm
+          namespace: deploy-fm
       platform:
         os: linux
         arch: amd64
