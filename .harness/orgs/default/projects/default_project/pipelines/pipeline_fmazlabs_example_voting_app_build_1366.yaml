@@ -1,0 +1,31 @@
+pipeline:
+  id: pipeline_fmazlabs_example_voting_app_build_1366
+  name: pipeline_fmazlabs_example_voting_app_build_1366
+  stages:
+    - name: Build
+      id: build
+      runtime: cloud
+      platform:
+        os: linux
+        arch: amd64
+      clone:
+        enabled: true
+      cache:
+        enabled: true
+      steps:
+        - name: Build dotnet Solution
+          id: build_dotnet
+          run:
+            shell: bash
+            script: |-
+              export CI=true
+              wget -q https://dot.net/v1/dotnet-install.sh -O dotnet-install.sh
+              chmod +x dotnet-install.sh
+              ./dotnet-install.sh --channel 3.1 --install-dir /opt/dotnet
+              export DOTNET_ROOT=/opt/dotnet
+              export PATH="/opt/dotnet:$PATH"
+              dotnet --version
+              dotnet restore ExampleVotingApp.sln
+              dotnet build ExampleVotingApp.sln --no-restore --configuration Release
+  tags:
+    onboarding: "true"
