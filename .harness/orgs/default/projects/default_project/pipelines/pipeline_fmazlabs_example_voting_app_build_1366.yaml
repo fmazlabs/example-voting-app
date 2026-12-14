@@ -32,5 +32,35 @@ pipeline:
           id: osv_security_scan
           template:
             uses: osvStep
+    - name: Deploy
+      id: deploy
+      runtime: cloud
+      platform:
+        os: linux
+        arch: amd64
+      service:
+        items:
+          - id: example_voting_app
+      environment:
+        items:
+          - id: deploy_fm
+            deploy-to: k8s_fm_deploy_fm
+      steps:
+        - name: Kubernetes Rolling Deploy
+          id: k8sRollingDeployStep
+          template:
+            uses: k8sRollingDeployStep
+      rollback:
+        - group:
+            steps:
+              - name: Kubernetes Rolling Rollback
+                id: k8sRollingRollbackStep
+                template:
+                  uses: k8sRollingRollbackStep
+          id: k8sRollingRollback
+          name: Kubernetes Rolling Rollback
+      on-failure:
+        errors: all
+        action: stage-rollback
   tags:
     onboarding: "true"
