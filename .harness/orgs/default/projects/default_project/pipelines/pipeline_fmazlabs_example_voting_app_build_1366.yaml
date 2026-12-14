@@ -26,6 +26,7 @@ pipeline:
               export PATH="/opt/dotnet:$PATH"
               dotnet --version
               dotnet restore ExampleVotingApp.sln
+              dotnet add vote/dotnet/Vote/Vote.csproj package Newtonsoft.Json --version 12.0.3
               dotnet build ExampleVotingApp.sln --no-restore --configuration Release
   tags:
     onboarding: "true"
