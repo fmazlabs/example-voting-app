@@ -28,5 +28,9 @@ pipeline:
               dotnet restore ExampleVotingApp.sln
               dotnet add vote/dotnet/Vote/Vote.csproj package Newtonsoft.Json --version 12.0.3
               dotnet build ExampleVotingApp.sln --no-restore --configuration Release
+        - name: OSV Security Scan
+          id: osv_security_scan
+          template:
+            uses: osvStep
   tags:
     onboarding: "true"
